@@ -4,7 +4,7 @@ A complete local data engineering project that combines a paginated CRM API, bil
 
 **Business question:** Which active customers have overdue invoices and unresolved support cases, and can account operations trust the numbers?
 
-Built for learning and demonstrating Python, SQL, data modeling, incremental processing, data quality, privacy boundaries, and technical communication. All records are synthetic. No cloud account or paid service is needed.
+All records are synthetic. No cloud account or paid service is needed.
 
 ![Customer 360 dashboard](docs/dashboard-preview.jpg)
 
