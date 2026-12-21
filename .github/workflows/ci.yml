@@ -1,0 +1,23 @@
+name: Customer 360 checks
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - run: python -m pip install -r requirements-dev.lock
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pytest -q
+      - run: c360 demo
+      - name: dbt models and quality tests
+        run: |
+          export C360_DB="$PWD/data/private/warehouse.duckdb"
+          export DBT_SEND_ANONYMOUS_USAGE_STATS=false
+          dbt build --project-dir dbt --profiles-dir dbt --vars '{as_of: "2026-12-02"}'
+          dbt docs generate --project-dir dbt --profiles-dir dbt --vars '{as_of: "2026-12-02"}'
+      - run: c360 publish

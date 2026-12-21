@@ -1,0 +1,9 @@
+customer360:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('C360_DB') }}"
+      schema: gold
+      threads: 1
+

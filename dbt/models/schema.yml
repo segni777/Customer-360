@@ -1,0 +1,55 @@
+version: 2
+sources:
+  - name: silver
+    schema: silver
+    tables:
+      - name: customers
+        description: "Current customer records. Synthetic IDs; no contact fields."
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+      - name: invoices
+        columns:
+          - name: invoice_id
+            data_tests: [unique, not_null]
+          - name: customer_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments: {to: "source('silver', 'customers')", field: customer_id}
+          - name: status
+            data_tests:
+              - accepted_values:
+                  arguments: {values: [open, paid, void]}
+      - name: tickets
+        columns:
+          - name: ticket_id
+            data_tests: [unique, not_null]
+          - name: customer_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments: {to: "source('silver', 'customers')", field: customer_id}
+models:
+  - name: invoice_metrics
+    description: "Invoice totals aggregated at customer grain, in USD."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: support_metrics
+    description: "Support counts aggregated at customer grain."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: customer_360
+    description: "One customer per row. Rules-based attention queue; not a predictive model."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: attention_level
+        data_tests:
+          - accepted_values:
+              arguments: {values: [urgent, review, routine, inactive]}
+      - name: overdue_balance
+        description: "Sum of open invoice amounts with due_date strictly before as_of_date. USD."
+

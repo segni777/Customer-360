@@ -1,0 +1,8 @@
+data
+.venv
+.git
+dbt/target
+dbt/logs
+**/__pycache__
+*.egg-info
+docs/dashboard-*.jpg

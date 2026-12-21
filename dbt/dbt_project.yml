@@ -1,0 +1,12 @@
+name: customer360
+version: '1.0.0'
+config-version: 2
+profile: customer360
+model-paths: [models]
+test-paths: [tests]
+models:
+  customer360:
+    +materialized: table
+vars:
+  as_of: '2026-12-02'
+
