@@ -264,20 +264,10 @@ docker rm customer360-demo
 
 Open `docker-demo-public/dashboard.html`. The image runs as a non-root user and executes the offline demo. No ports or external services are needed. Docker packaging is included; local validation used the Python environment rather than a built container.
 
-## Five-minute interview demo
 
-1. **Problem:** Explain why account operations needs a joined billing/support view.
-2. **Architecture:** Identify source contracts, Bronze/Silver/Gold, and the customer grain.
-3. **Correctness:** Show `C001` changing from $150 overdue/two tickets to $50/one ticket.
-4. **Reliability:** Replay the batch, show stable totals, then explain one rollback test.
-5. **Governance:** Show quarantine reason counts and the generated column mapping; explain the filesystem access boundary.
-6. **Tradeoffs:** Explain why a local batch prototype fits this scale and what cloud deployment/CDC would require.
-
-Use the [interview guide](docs/interview-guide.md) to practice explaining each decision in your own words. A suitable résumé bullet, after you can run and explain the project:
 
 > Built a Python/SQL Customer 360 pipeline integrating a paginated CRM API, billing CSVs and support JSON; implemented idempotent incremental updates, transactional recovery, quarantine workflows and governed analytics, verified with automated integration and dbt data tests.
 
-Do not claim live client experience, production scale, regulatory compliance, deployed cloud infrastructure, or measured financial savings from this synthetic project.
 
 ## Troubleshooting
 
